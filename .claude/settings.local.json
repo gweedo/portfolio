@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(& \"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" repo edit gweedo/portfolio --add-topic portfolio --add-topic personal-website --add-topic github-pages --add-topic html --add-topic css)",
+      "Bash(npm run *)"
+    ]
+  }
+}
