@@ -1,4 +1,5 @@
 import type { Profile, Stat, Certification, WorkExperience, Project, SkillGroup, AboutParagraph, NavItem } from '../types/cv.types';
+import { renderRich } from '../utils/renderRich';
 
 export const PROFILE: Profile = {
   name: 'Guido Soncini',
@@ -25,16 +26,19 @@ export const NAV: NavItem[] = [
 
 export const ABOUT: AboutParagraph[] = [
   {
-    body:
+    body: renderRich(
       "I'm a **Data Engineer and Data Architect** with a passion for building robust data systems on _Microsoft Azure_. Based near **Reggio Emilia**, I've spent 4+ years architecting pipelines that power decisions for enterprises across Italy.",
+    ),
   },
   {
-    body:
+    body: renderRich(
       'My stack lives in the Azure ecosystem — Synapse Analytics, Data Factory, Microsoft Fabric — but my curiosity doesn\'t stop there. I recently earned my _Microsoft Certified: Fabric Data Engineer Associate_ certification.',
+    ),
   },
   {
-    body:
+    body: renderRich(
       'Outside of data, I volunteer as a Scout chief, which has quietly made me a better engineer: patience, improvisation, and an obsession with leaving things better than I found them.',
+    ),
   },
 ];
 
@@ -71,7 +75,7 @@ export const EXPERIENCE: WorkExperience[] = [
       'Built **Azure SQL and Synapse databases** plus reporting layers for Industrial Manufacturing Client.',
       'Ongoing data infrastructure and reporting for **Infrastructure Services Client**, including Power BI training delivered to client teams.',
       'Earned **Microsoft Certified: Fabric Data Engineer Associate** certification during this role.',
-    ],
+    ].map(renderRich),
     stack: ['Azure Synapse', 'Data Factory', 'Microsoft Fabric', 'Python', 'SQL', 'Power BI', 'Databricks', 'PostgreSQL'],
   },
   {
@@ -85,7 +89,7 @@ export const EXPERIENCE: WorkExperience[] = [
       '**For National Railway Operator**: built Python data pipelines and Analysis Services models; created Power BI reports consumed by operations teams.',
       '**Leading Law Firm**: architected an Azure Synapse database and Data Factory pipelines from scratch.',
       'Delivered a **Power BI fundamentals course** (DAX, Power Query) to enterprise clients including Infrastructure Services Client.',
-    ],
+    ].map(renderRich),
     stack: ['Python', 'Azure Synapse', 'Data Factory', 'Power BI', 'DAX', 'Power Query', 'Analysis Services'],
   },
   {

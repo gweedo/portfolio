@@ -23,20 +23,14 @@ coverage/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
-.devcontainer
-
 # Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Claude Code internals
-.claude/
+# Local-only scratch
 /plan
-
-# Devcontainer
-.devcontainer/
 
 # Legacy bundle kept locally for content extraction; do NOT ship
 index.legacy.html

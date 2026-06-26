@@ -1,4 +1,5 @@
 import { SKILLS } from '../data/cv';
+import { delay } from '../utils/animation';
 
 export function Skills() {
   return (
@@ -20,7 +21,7 @@ export function Skills() {
               key={g.group}
               className="at-skill-group"
               data-reveal
-              style={{ '--rd': `${i * 80}ms` }}
+              style={{ '--rd': delay(i) }}
             >
               <h4>{g.group}</h4>
               <div className="at-skill-list">

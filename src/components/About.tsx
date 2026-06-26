@@ -1,5 +1,5 @@
 import { ABOUT, STATS, CERTS } from '../data/cv';
-import { renderRich } from '../utils/renderRich';
+import { delay } from '../utils/animation';
 
 export function About() {
   return (
@@ -19,19 +19,19 @@ export function About() {
           <b>Q1 2026</b>
         </aside>
 
-        <div className="at-about-body" data-reveal style={{ '--rd': '80ms' }}>
+        <div className="at-about-body" data-reveal style={{ '--rd': delay(1) }}>
           {ABOUT.slice(0, 2).map((p, i) => (
-            <p key={i}>{renderRich(p.body)}</p>
+            <p key={i}>{p.body}</p>
           ))}
         </div>
 
-        <div className="at-about-body" data-reveal style={{ '--rd': '160ms' }}>
+        <div className="at-about-body" data-reveal style={{ '--rd': delay(2) }}>
           {ABOUT.slice(2).map((p, i) => (
-            <p key={i}>{renderRich(p.body)}</p>
+            <p key={i}>{p.body}</p>
           ))}
         </div>
 
-        <div className="at-stats" data-reveal style={{ '--rd': '240ms' }}>
+        <div className="at-stats" data-reveal style={{ '--rd': delay(3) }}>
           {STATS.map((s) => (
             <div key={s.label} className="at-stat">
               <div className="at-stat-v">
@@ -44,7 +44,7 @@ export function About() {
           ))}
         </div>
 
-        <div className="at-certs" data-reveal style={{ '--rd': '300ms' }}>
+        <div className="at-certs" data-reveal style={{ '--rd': delay(4) }}>
           {CERTS.map((c) => (
             <div key={c.title} className="at-cert">
               <div>

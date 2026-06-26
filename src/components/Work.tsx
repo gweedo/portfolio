@@ -1,5 +1,5 @@
 import { EXPERIENCE } from '../data/cv';
-import { renderRich } from '../utils/renderRich';
+import { delay } from '../utils/animation';
 
 export function Work() {
   return (
@@ -15,7 +15,7 @@ export function Work() {
             key={job.company}
             className="at-job"
             data-reveal
-            style={{ '--rd': `${i * 80}ms` }}
+            style={{ '--rd': delay(i) }}
           >
             <div className="at-job-meta">
               <b>{job.company}</b>
@@ -32,7 +32,7 @@ export function Work() {
             {job.bullets.length > 0 && (
               <ul className="at-job-bullets">
                 {job.bullets.map((b, k) => (
-                  <li key={k}>{renderRich(b)}</li>
+                  <li key={k}>{b}</li>
                 ))}
               </ul>
             )}
