@@ -17,6 +17,7 @@ dist/
 
 # Test coverage
 coverage/
+test-results/
 
 # Editor / OS
 .DS_Store

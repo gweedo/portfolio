@@ -129,3 +129,17 @@ description: "Check out my **featured projects** and _recent work_"
 - No build-time content or MDX needed
 - TypeScript strict mode catches potential issues early
 - No JavaScript dependencies beyond React (minimal surface area, fast load)
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues on `gweedo/portfolio`; external PRs are not a triage surface. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout — one `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
