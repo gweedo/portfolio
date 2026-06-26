@@ -1,4 +1,5 @@
 import 'react';
+import type { ReactNode } from 'react';
 
 export interface Profile {
   name: string;
@@ -33,7 +34,7 @@ export interface WorkExperience {
   location: string;
   role: string;
   summary: string;
-  bullets: string[];
+  bullets: ReactNode[];
   stack: string[];
 }
 
@@ -53,7 +54,7 @@ export interface SkillGroup {
 }
 
 export interface AboutParagraph {
-  body: string;
+  body: ReactNode;
 }
 
 export interface NavItem {

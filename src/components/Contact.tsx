@@ -1,4 +1,5 @@
 import { PROFILE } from '../data/cv';
+import { delay } from '../utils/animation';
 
 export function Contact() {
   return (
@@ -14,7 +15,7 @@ export function Contact() {
             <b>Any timezone</b>
             <div>Reply within 24h</div>
           </aside>
-          <div data-reveal style={{ '--rd': '80ms' }}>
+          <div data-reveal style={{ '--rd': delay(1) }}>
             <h2>
               Let's work{' '}
               <a href={`mailto:${PROFILE.email}`}>together</a>.

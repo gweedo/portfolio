@@ -1,5 +1,6 @@
 import React from 'react';
 import { PROJECTS } from '../data/cv';
+import { delay } from '../utils/animation';
 
 type Sector = 'Automotive' | 'Railway' | 'Legal';
 
@@ -149,7 +150,7 @@ export function Projects() {
             className="at-project"
             href="#"
             data-reveal
-            style={{ '--rd': `${i * 60}ms` }}
+            style={{ '--rd': delay(i) }}
           >
             <div className="at-project-num">
               Case Study {p.n}

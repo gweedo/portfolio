@@ -6,7 +6,7 @@
     "5173": { "label": "Vite dev server", "onAutoForward": "openBrowser" },
     "4173": { "label": "Vite preview",    "onAutoForward": "notify" }
   },
-  "postCreateCommand": "npm install",
+  "postCreateCommand": "npm install && npx playwright install chromium",
   "customizations": {
     "vscode": {
       "extensions": [

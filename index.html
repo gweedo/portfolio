@@ -12,5 +12,46 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var io = 'IntersectionObserver' in window
+          ? new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.dataset.revealed = '';
+                  io.unobserve(e.target);
+                }
+              });
+            }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
+          : null;
+
+        function register(el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.9 && r.bottom > 0) {
+            el.dataset.revealed = '';
+          } else if (io) {
+            io.observe(el);
+          } else {
+            el.dataset.revealed = '';
+          }
+        }
+
+        new MutationObserver(function (mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            var added = mutations[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+              var node = added[j];
+              if (node.nodeType !== 1) continue;
+              if (node.hasAttribute('data-reveal')) register(node);
+              node.querySelectorAll('[data-reveal]').forEach(register);
+            }
+          }
+          var root = document.querySelector('.atelier');
+          if (root && !root.classList.contains('animate') && !document.hidden) {
+            root.classList.add('animate');
+          }
+        }).observe(document.body, { childList: true, subtree: true });
+      }());
+    </script>
   </body>
 </html>
