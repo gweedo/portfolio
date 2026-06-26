@@ -5,7 +5,7 @@ export function Skills() {
   return (
     <section id="skills" className="at-section">
       <div className="at-section-hd">
-        <span className="at-section-num">04 — Skills</span>
+        <span className="at-section-num">05 — Skills</span>
         <h2 className="at-section-title">Tools I reach for.</h2>
       </div>
 

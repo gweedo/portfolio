@@ -57,6 +57,15 @@ export interface AboutParagraph {
   body: ReactNode;
 }
 
+export interface PersonalProject {
+  n: string;
+  title: string;
+  blurb: string;
+  tags: string[];
+  lang: string;
+  link: string;
+}
+
 export interface NavItem {
   href: string;
   label: string;

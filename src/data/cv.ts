@@ -1,4 +1,4 @@
-import type { Profile, Stat, Certification, WorkExperience, Project, SkillGroup, AboutParagraph, NavItem } from '../types/cv.types';
+import type { Profile, Stat, Certification, WorkExperience, Project, PersonalProject, SkillGroup, AboutParagraph, NavItem } from '../types/cv.types';
 import { renderRich } from '../utils/renderRich';
 
 export const PROFILE: Profile = {
@@ -10,9 +10,9 @@ export const PROFILE: Profile = {
   phone: '+39 338 450 0255',
   linkedin: 'https://www.linkedin.com/in/guidosoncini-062679147',
   photo: `${import.meta.env.BASE_URL}profile_face.jpg`,
-  tagline: 'Building data pipelines that make sense — from Reggio Emilia, Italy',
+  tagline: 'Architecting data platforms on Azure — clean pipelines, clear decisions',
   intro:
-    'I specialise in Azure cloud data architecture, big data pipelines and Power BI. I turn messy data problems into clean, scalable systems — and I believe good data engineering is invisible to the people who depend on it.',
+    'I specialise in Azure cloud data architecture, end-to-end data pipelines and Power BI reporting. I turn fragmented operational data into reliable, scalable platforms — most recently certified as Microsoft Fabric Data Engineer Associate.',
   status: 'Available for new projects',
 };
 
@@ -20,6 +20,7 @@ export const NAV: NavItem[] = [
   { href: '#about', label: 'About' },
   { href: '#work', label: 'Work' },
   { href: '#projects', label: 'Projects' },
+  { href: '#personal-projects', label: 'Side projects' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact', external: false },
 ];
@@ -27,7 +28,7 @@ export const NAV: NavItem[] = [
 export const ABOUT: AboutParagraph[] = [
   {
     body: renderRich(
-      "I'm a **Data Engineer and Data Architect** with a passion for building robust data systems on _Microsoft Azure_. Based near **Reggio Emilia**, I've spent 4+ years architecting pipelines that power decisions for enterprises across Italy.",
+      "I'm a **Data Engineer and Data Architect** with a passion for building robust data systems on _Microsoft Azure_. Based near **Reggio Emilia**, I've architected pipelines across automotive, railway and public-sector enterprises in Italy.",
     ),
   },
   {
@@ -119,7 +120,7 @@ export const PROJECTS: Project[] = [
     n: '02',
     title: 'National Railway Operator',
     blurb:
-      'End-to-end data pipeline for a major national infrastructure operator. Python-driven ingestion, Azure Analysis Services models, and Power BI dashboards surfacing real-time station operations metrics.',
+      'End-to-end data pipeline for a major national infrastructure operator. Python-driven ingestion, Azure Analysis Services models, and Power BI dashboards surfacing real-time station operations metrics for national-level decision-making.',
     tags: ['Python', 'Analysis Services', 'Power BI'],
     kind: 'Data Pipeline',
     sector: 'Railway',
@@ -128,10 +129,40 @@ export const PROJECTS: Project[] = [
     n: '03',
     title: 'Leading Law Firm',
     blurb:
-      'Greenfield Azure Synapse data warehouse and Data Factory pipeline suite for a leading Italian professional services firm. Structured unstructured operational and compliance data into queryable models for compliance and business reporting.',
+      'Greenfield Azure Synapse data warehouse and Data Factory pipeline suite for a leading Italian professional services firm. Structured operational and compliance data into queryable models supporting nationwide compliance and business reporting.',
     tags: ['Azure Synapse', 'Data Factory', 'SQL'],
     kind: 'Data Warehouse',
     sector: 'Legal',
+  },
+];
+
+export const PERSONAL_PROJECTS: PersonalProject[] = [
+  {
+    n: '01',
+    title: 'Ski Assistant',
+    blurb:
+      'AI-powered conversational assistant for ski alpinism. Surfaces route recommendations, avalanche forecasts and real-time weather from multiple APIs — ask in natural language, get structured answers.',
+    tags: ['Python', 'AI', 'API Integration', 'Weather'],
+    lang: 'Python',
+    link: 'https://github.com/gweedo/ski-assistant',
+  },
+  {
+    n: '02',
+    title: 'Allarounder',
+    blurb:
+      'Full-stack blog platform backing an Italian podcast. Headless FastAPI backend, Next.js SSR frontend, deployed on Azure Container Apps with PostgreSQL and Blob Storage for media.',
+    tags: ['FastAPI', 'Next.js', 'Azure', 'PostgreSQL'],
+    lang: 'Python',
+    link: 'https://github.com/gweedo/allarounder',
+  },
+  {
+    n: '03',
+    title: 'Mulino',
+    blurb:
+      'Pizzeria web app with a public homepage and an owner admin area for menu management. DDD-lite FastAPI backend, Next.js frontend, full CI pipeline with path-filtered GitHub Actions.',
+    tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'TypeScript'],
+    lang: 'TypeScript',
+    link: 'https://github.com/gweedo/mulino',
   },
 ];
 

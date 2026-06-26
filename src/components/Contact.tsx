@@ -6,7 +6,7 @@ export function Contact() {
     <>
       <section id="contact" className="at-section">
         <div className="at-section-hd">
-          <span className="at-section-num">05 — Contact</span>
+          <span className="at-section-num">06 — Contact</span>
           <h2 className="at-section-title">Let's build something.</h2>
         </div>
         <div className="at-contact">
