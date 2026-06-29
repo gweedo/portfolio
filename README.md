@@ -12,6 +12,19 @@
 
 Personal portfolio and CV built as a Vite + React + TypeScript SPA. All visible content is driven by a single typed data file ([src/data/cv.ts](src/data/cv.ts)), making updates straightforward without touching any component code. The UI uses a custom "Atelier" design system — warm paper tones, Bricolage Grotesque and JetBrains Mono typefaces, and IntersectionObserver-driven scroll-reveal animations — with no external CSS framework. Below 900px, the nav collapses into a CSS/React-driven burger menu with a slide-down panel.
 
+## Page Sections
+
+The site is a single-page layout with six numbered sections:
+
+| # | Section | Content |
+|---|---------|---------|
+| 01 | About | Bio paragraphs, stat cards, certifications |
+| 02 | Work | Employment history with bullets and tech stacks |
+| 03 | Projects | Client case studies (Automotive, Railway, Legal) |
+| 04 | Side Projects | Personal GitHub projects (Ski Assistant, Allarounder, Mulino) |
+| 05 | Skills | Grouped skill tags (Cloud, Languages, Analytics) |
+| 06 | Contact | Email, LinkedIn, phone links |
+
 ## Tech Stack
 
 | Layer | Choice |
@@ -100,6 +113,17 @@ playwright.config.ts      ← Playwright test runner config
 ## Updating CV Content
 
 All text displayed on the site comes from [src/data/cv.ts](src/data/cv.ts). To update work history, skills, client projects, side projects, or personal details, edit the relevant exported constant in that file (`PROJECTS` for client work, `PERSONAL_PROJECTS` for the side-projects section). The TypeScript interfaces in [src/types/cv.types.ts](src/types/cv.types.ts) enforce the shape — the compiler will catch missing or mistyped fields at build time.
+
+**`PersonalProject` fields** (for `PERSONAL_PROJECTS`):
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `n` | `string` | Display number, e.g. `'01'` |
+| `title` | `string` | Project name |
+| `blurb` | `string` | One-paragraph description |
+| `tags` | `string[]` | Tech tags shown as chips |
+| `lang` | `string` | Primary language shown as a badge |
+| `link` | `string` | Full GitHub URL (opens in new tab) |
 
 String fields support a small inline markup subset rendered by [src/utils/renderRich.tsx](src/utils/renderRich.tsx):
 
